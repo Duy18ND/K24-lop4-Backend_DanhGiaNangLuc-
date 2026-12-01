@@ -5,6 +5,6 @@ SELECT
     SUM(s.available_seats) AS tong_ghe_trong
 FROM rooms r
 JOIN showtimes s ON r.id = s.room_id
-GROUP BY r.name
+GROUP BY r.id, r.name
 HAVING COUNT(s.id) >= 3
-ORDER BY COUNT(s.id) DESC, r.name ASC;
+ORDER BY so_suat DESC, room_name ASC;
